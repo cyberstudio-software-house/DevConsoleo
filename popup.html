@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab active" data-tab="errors">
+          Errors <span class="badge" id="badge-errors">0</span>
+        </button>
+        <button class="tab" data-tab="network">
+          Network <span class="badge" id="badge-network">0</span>
+        </button>
+      </div>
+      <div class="toolbar-right">
+        <button class="btn-toggle" id="btn-toggle">■ Stop</button>
+        <button class="btn-clear" id="btn-clear">Clear</button>
+      </div>
+    </div>
+
+    <div class="panel active" id="panel-errors">
+      <div class="empty" id="empty-errors">No errors captured</div>
+      <div id="list-errors"></div>
+    </div>
+
+    <div class="panel" id="panel-network">
+      <div class="empty" id="empty-network">No requests captured</div>
+      <div id="list-network"></div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

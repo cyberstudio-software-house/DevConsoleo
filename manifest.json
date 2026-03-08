@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Dev Monitor",
+  "version": "1.0",
+  "description": "Monitor JS errors and network requests with response bodies",
+  "permissions": [
+    "debugger",
+    "activeTab",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Dev Monitor"
+  }
+}
